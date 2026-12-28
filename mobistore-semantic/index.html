@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MobiStore — Toko Smartphone Semantik</title>
+<meta name="description" content="Toko online smartphone dengan pencarian semantik berbasis ontologi. Cari berdasarkan makna: hp gaming murah, aksesoris iPhone, kamera bagus.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"MobiStore","slogan":"Your World, Connected","description":"Toko smartphone dengan pencarian semantik berbasis ontologi"}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="trustbar">
+  <span>Gratis ongkir pesanan di atas Rp500rb</span>
+  <span>100% produk original</span>
+  <span>Garansi 1 tahun</span>
+  <span>Dukungan 24/7</span>
+</div>
+
+<header class="header">
+  <a class="logo" href="#">Mobi<span>Store</span><small>Your World, Connected</small></a>
+  <nav class="nav">
+    <a href="#beranda" class="active">Home</a>
+    <a href="#kategori">Shop</a>
+    <a href="#produk">Brands</a>
+    <a href="#kategori">Accessories</a>
+    <a href="#promo">Deals</a>
+    <a href="#semantik">Semantic</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" id="searchToggle" aria-label="Cari">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <button class="icon-btn" aria-label="Akun">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+    </button>
+    <button class="icon-btn" id="cartBtn" aria-label="Keranjang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>
+      <span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="semantic-search" id="semantik">
+  <div class="container">
+    <label for="searchInput">Pencarian semantik — cari pakai bahasa sehari-hari, mesin paham maksudnya</label>
+    <div class="search-row">
+      <input id="searchInput" type="text" placeholder="Contoh: hp gaming murah, aksesoris iPhone, kamera bagus buat foto malam">
+      <button id="searchBtn" class="btn btn-primary">Cari</button>
+      <button id="resetBtn" class="btn btn-ghost">Reset</button>
+    </div>
+    <div class="quick-tags">
+      <button data-q="hp gaming murah">hp gaming murah</button>
+      <button data-q="aksesoris iPhone">aksesoris iPhone</button>
+      <button data-q="kamera bagus">kamera bagus</button>
+      <button data-q="baterai awet">baterai awet</button>
+      <button data-q="flagship terbaik">flagship terbaik</button>
+    </div>
+    <div id="searchExplain" class="explain" hidden></div>
+  </div>
+</section>
+
+<main id="beranda">
+  <section class="hero container">
+    <div class="hero-text">
+      <p class="eyebrow">Latest Tech. Best Prices.</p>
+      <h1>Upgrade Your<br>World</h1>
+      <p>Smartphone dan aksesoris terbaru dari brand ternama, dengan pencarian yang paham kebutuhanmu — bukan cuma cocokkan kata.</p>
+      <div class="hero-cta">
+        <a href="#produk" class="btn btn-primary">SHOP NOW →</a>
+        <a href="#promo" class="btn btn-outline">EXPLORE DEALS</a>
+      </div>
+      <ul class="hero-perks">
+        <li><b>Gratis Ongkir</b><span>Pesanan di atas Rp500rb</span></li>
+        <li><b>Mudah Retur</b><span>Garansi 30 hari</span></li>
+        <li><b>Pembayaran Aman</b><span>Checkout terenkripsi</span></li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="phone phone-back"></div>
+      <div class="phone phone-front"><div class="phone-screen"></div></div>
+      <div class="hero-card">
+        <span class="pill">New Arrival</span>
+        <h3>iPhone 15 Pro Max</h3>
+        <p>Titanium. So strong.<br>So light. So Pro.</p>
+        <small>From</small>
+        <strong>Rp18.999.000</strong>
+        <button class="btn btn-dark" data-add="iphone-15-pro-max">BUY NOW →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="kategori">
+    <h2 class="section-title">SHOP BY CATEGORY</h2>
+    <div class="category-grid" id="categoryGrid"></div>
+  </section>
+
+  <section class="container section" id="produk">
+    <div class="section-head">
+      <h2 class="section-title left">FEATURED PRODUCTS</h2>
+      <div class="filters">
+        <select id="brandFilter" aria-label="Filter brand"><option value="">Semua Brand</option></select>
+        <select id="sortSelect" aria-label="Urutkan">
+          <option value="populer">Paling Populer</option>
+          <option value="murah">Harga Terendah</option>
+          <option value="mahal">Harga Tertinggi</option>
+          <option value="rating">Rating Tertinggi</option>
+        </select>
+      </div>
+    </div>
+    <p id="resultInfo" class="result-info"></p>
+    <div class="product-grid" id="productGrid"></div>
+    <p id="emptyState" class="empty" hidden>Tidak ada produk yang cocok. Coba kata lain, misalnya “hp gaming” atau “aksesoris”.</p>
+  </section>
+
+  <section class="container section">
+    <h2 class="section-title">BAGAIMANA ONTOLOGI BEKERJA DI TOKO INI?</h2>
+    <div class="ontology-grid">
+      <article><h3>Kelas &amp; Subkelas</h3><p>Smartphone adalah subkelas Produk. HP Gaming dan HP Kamera adalah subkelas Smartphone. Cari “smartphone”, semua turunannya ikut ketemu.</p></article>
+      <article><h3>Relasi Antar Konsep</h3><p>Casing <i>kompatibelDengan</i> iPhone 15 Pro Max. Charger <i>cocokUntuk</i> Samsung. Mesin menelusuri relasi ini saat kamu mencari aksesoris.</p></article>
+      <article><h3>Kebutuhan = Makna</h3><p>“Gaming”, “kamera bagus”, “baterai awet”, “murah” dipetakan ke sifat produk. Kamu cari maksud, bukan nama produk persis.</p></article>
+      <article><h3>Data Terstruktur</h3><p>Halaman ini memakai Schema.org (JSON-LD) supaya mesin pencari paham ini toko, produk, dan harganya — web semantik di dunia nyata.</p></article>
+    </div>
+    <div class="triple-box">
+      <h3>Contoh triple RDF di balik layar</h3>
+      <code>iPhone15ProMax → termasukKategori → Flagship</code>
+      <code>Flagship → subclassDari → Smartphone</code>
+      <code>CasingMagSafe → kompatibelDengan → iPhone15ProMax</code>
+      <code>ROGPhone8 → cocokUntuk → Gaming</code>
+    </div>
+  </section>
+
+  <section class="container section" id="promo">
+    <div class="promo-grid">
+      <article class="promo promo-purple"><h3>Big Savings on Top Brands</h3><p>Promo spesial smartphone pilihan minggu ini.</p><a href="#produk" class="btn btn-primary">EXPLORE OFFERS →</a></article>
+      <article class="promo promo-green"><h3>Up to 40% Off on Accessories</h3><p>Charger, casing, earbuds, dan lainnya.</p><button class="btn btn-outline" data-q="aksesoris">SHOP ACCESSORIES →</button></article>
+      <article class="promo promo-blue"><h3>Trade-In &amp; Save More</h3><p>Tukar HP lamamu, dapat potongan harga.</p><a href="#produk" class="btn btn-outline">LEARN MORE →</a></article>
+    </div>
+  </section>
+
+  <section class="trust-row container">
+    <div><b>100% Original</b><span>Produk bergaransi resmi</span></div>
+    <div><b>Pembayaran Aman</b><span>Banyak metode pembayaran</span></div>
+    <div><b>Gratis Ongkir</b><span>Pesanan di atas Rp500rb</span></div>
+    <div><b>Retur 30 Hari</b><span>Mudah dan tanpa ribet</span></div>
+    <div><b>Dukungan 24/7</b><span>Siap membantu kapan pun</span></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo light" href="#">Mobi<span>Store</span><small>Your World, Connected</small></a>
+      <p>Teknologi mobile terbaru dari brand ternama, dengan pencarian semantik berbasis ontologi.</p>
+    </div>
+    <div><h4>SHOP</h4><a href="#produk">All Smartphones</a><a href="#kategori">Accessories</a><a href="#kategori">Smartwatches</a><a href="#promo">Deals</a></div>
+    <div><h4>BRANDS</h4><a href="#produk">Apple</a><a href="#produk">Samsung</a><a href="#produk">Xiaomi</a><a href="#produk">Google</a><a href="#produk">ASUS ROG</a></div>
+    <div><h4>CUSTOMER SERVICE</h4><a href="#">Contact Us</a><a href="#">Shipping Policy</a><a href="#">Return Policy</a><a href="#">Warranty</a><a href="#">FAQ</a></div>
+    <div>
+      <h4>NEWSLETTER</h4>
+      <p>Daftar untuk info promo eksklusif.</p>
+      <form id="newsletterForm" class="newsletter">
+        <input type="email" required placeholder="Enter your email" aria-label="Email">
+        <button class="btn btn-primary" type="submit">→</button>
+      </form>
+      <p id="newsletterMsg" class="newsletter-msg"></p>
+    </div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 MobiStore. Demo UI/UX + Web Semantik.</span><span>Terms &amp; Conditions · Privacy Policy</span></div>
+</footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja">
+  <div class="drawer-head"><h3>Keranjang</h3><button class="icon-btn" id="closeCart" aria-label="Tutup">×</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="drawer-foot">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">Rp0</strong></div>
+    <button class="btn btn-primary full" id="checkoutBtn">Checkout (Demo)</button>
+  </div>
+</aside>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="icon-btn modal-close" id="closeModal" aria-label="Tutup">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

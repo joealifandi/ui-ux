@@ -91,8 +91,21 @@ function semanticSearch(raw) {
   const wantAccessoryForBrand = concepts.has("Aksesoris") && brands.size > 0;
 
   const scored = PRODUCTS.map(p => {
-    let score = 0; const why = [];
     const chain = ancestorsOf(p.category);
+    // Filter keras supaya hasil tidak melebar ke mana-mana
+    if (wantAccessoryForBrand) {
+      const targets = (p.compatible || []).map(byId).filter(Boolean);
+      if (!chain.includes("Aksesoris") || !targets.some(t => brands.has(t.brand))) return null;
+    } else if (concepts.has("Aksesoris") && !concepts.has("Smartphone")) {
+      if (!chain.includes("Aksesoris")) return null;
+    } else if (concepts.has("Smartphone")) {
+      if (!chain.includes("Smartphone")) return null;
+    }
+    if (needs.has("Gaming") && !(p.needs.includes("Gaming") || p.category === "Gaming")) return null;
+    if (needs.has("Kamera") && !(p.needs.includes("Kamera") || p.category === "Kamera")) return null;
+    if (needs.has("Budget") && concepts.has("Smartphone") && p.price > 6000000) return null;
+
+    let score = 0; const why = [];
     for (const c of concepts) if (chain.includes(c)) { score += 3; why.push(`${p.category} termasuk ${c}`); }
     for (const n of needs) if (p.needs.includes(n)) { score += 3; why.push(`cocok untuk ${n}`); }
     if (brands.has(p.brand) && !wantAccessoryForBrand) { score += 2; why.push(`brand ${p.brand}`); }
@@ -103,7 +116,7 @@ function semanticSearch(raw) {
     if (maxPrice && p.price <= maxPrice) { score += 2; why.push("masuk budget"); }
     if (p.name.toLowerCase().split(" ").some(w => w.length > 2 && q.includes(w))) score += 2;
     return { p, score, why };
-  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+  }).filter(x => x && x.score > 0).sort((a, b) => b.score - a.score);
 
   whyMap = Object.fromEntries(scored.map(x => [x.p.id, x.why]));
   return { results: scored.map(x => x.p), understood: [...new Set(understood)] };

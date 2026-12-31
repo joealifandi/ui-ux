@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Statis Pertamaku</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.7 8 12 11.7 5.3 8 12 4.3ZM5 9.7l6 3.3v6.7l-6-3.3V9.7Zm14 0v6.7l-6 3.3V13l6-3.3Z"/></svg>
+      <span>latihan-deploy</span>
+    </div>
+    <span class="badge"><span class="dot"></span>jalan di localhost</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Latihan deploy web statis</p>
+      <h1>Halo bos, ini web statis pertamamu.</h1>
+      <p class="lead">
+        Web ini dibuat di VM kiciii dan sedang dijalankan lewat localhost.
+        Isinya cuma tiga file, dan tiga file inilah yang nanti diupload saat deploy.
+      </p>
+      <div class="hero-actions">
+        <button id="tombol-sapa" type="button">Klik aku</button>
+        <p id="hasil-sapa" aria-live="polite">Tombol ini bukti JavaScript-nya jalan.</p>
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Isi project">
+      <article class="card">
+        <span class="card-icon html">HTML</span>
+        <h2>index.html</h2>
+        <p>Isi dan struktur halaman. Judul, teks, dan tombol yang kamu lihat berasal dari file ini.</p>
+      </article>
+      <article class="card">
+        <span class="card-icon css">CSS</span>
+        <h2>style.css</h2>
+        <p>Warna, jarak, dan tata letak halaman. Tanpa file ini webnya polos hitam putih.</p>
+      </article>
+      <article class="card">
+        <span class="card-icon js">JS</span>
+        <h2>script.js</h2>
+        <p>Perilaku halaman. Tombol di atas berubah tulisan karena file ini.</p>
+      </article>
+    </section>
+
+    <section class="steps">
+      <h2>Setelah ini ngapain</h2>
+      <ol>
+        <li>Upload tiga file ini ke GitHub.</li>
+        <li>Hubungkan repo GitHub ke Vercel atau Cloudflare Pages.</li>
+        <li>Tekan Deploy, lalu web ini punya link publik yang bisa dibuka siapa saja.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dibuat untuk latihan deploy. Belum online, masih localhost di VM kiciii.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

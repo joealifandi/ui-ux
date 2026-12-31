@@ -1,10 +1,15 @@
-# Latihan Deploy Web Statis
+# Portofolio Joe Alif Andi
 
-Web statis sederhana untuk latihan deploy. Isinya tiga file:
+Web statis portofolio Joe Alif Andi, mahasiswa S1 Informatika
+Universitas Alma Ata Yogyakarta. Desain hitam merah mengikuti
+referensi yang dipilih Joe, dengan foto Joe di bagian utama.
+
+Isi folder:
 
 - `index.html` untuk isi dan struktur halaman
 - `style.css` untuk tampilan
-- `script.js` untuk perilaku tombol
+- `script.js` untuk animasi scroll dan tombol salin link
+- `foto-joe.jpg` foto utama di halaman
 
 ## Cara menjalankan di localhost
 
@@ -22,8 +27,12 @@ Di Windows, perintahnya biasanya:
 python -m http.server 8000
 ```
 
-## Cara deploy
+## Deploy
 
-1. Upload folder ini ke GitHub.
-2. Hubungkan repo GitHub ke Vercel atau Cloudflare Pages.
-3. Tekan Deploy. Tidak perlu perintah build karena web ini statis murni.
+Web ini live lewat GitHub Pages dari repo `joealifandi/ui-ux`
+folder `latihan-deploy-statis`:
+
+https://joealifandi.github.io/ui-ux/latihan-deploy-statis/
+
+Setiap perubahan yang di-push ke branch `main` akan diterbitkan
+ulang otomatis oleh GitHub Pages.

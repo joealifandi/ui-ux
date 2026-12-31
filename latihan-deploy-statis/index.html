@@ -3,62 +3,173 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web Statis Pertamaku</title>
+  <title>Joe Alif Andi, Portofolio</title>
+  <meta name="description" content="Portofolio Joe Alif Andi, mahasiswa Informatika Universitas Alma Ata Yogyakarta, fokus UI/UX dan pengembangan web.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.7 8 12 11.7 5.3 8 12 4.3ZM5 9.7l6 3.3v6.7l-6-3.3V9.7Zm14 0v6.7l-6 3.3V13l6-3.3Z"/></svg>
-      <span>latihan-deploy</span>
-    </div>
-    <span class="badge"><span class="dot"></span>jalan di localhost</span>
+    <p>UI/UX DESIGNER<br>INFORMATICS STUDENT</p>
+    <p class="topbar-right">YOGYAKARTA, INDONESIA <span class="plus">+</span></p>
   </header>
 
   <main>
     <section class="hero">
-      <p class="eyebrow">Latihan deploy web statis</p>
-      <h1>Halo bos, ini web statis pertamamu.</h1>
-      <p class="lead">
-        Web ini dibuat di VM kiciii dan sedang dijalankan lewat localhost.
-        Isinya cuma tiga file, dan tiga file inilah yang nanti diupload saat deploy.
-      </p>
-      <div class="hero-actions">
-        <button id="tombol-sapa" type="button">Klik aku</button>
-        <p id="hasil-sapa" aria-live="polite">Tombol ini bukti JavaScript-nya jalan.</p>
+      <h1 class="giant" aria-hidden="true">PORTFOLIO</h1>
+
+      <div class="hero-copy reveal">
+        <p class="hello">Hello, I&rsquo;m</p>
+        <h2>JOE ALIF<br>ANDI</h2>
+        <p class="role">UI/UX DESIGNER &amp;<br>WEB DEVELOPER</p>
+        <p class="intro">
+          Mahasiswa S1 Informatika Universitas Alma Ata Yogyakarta.
+          Saya merancang tampilan dan membangun web yang rapi,
+          mudah dipakai, dan enak dilihat.
+        </p>
+        <p class="available"><span class="dot"></span> TERBUKA UNTUK PROYEK DAN KOLABORASI</p>
+      </div>
+
+      <figure class="hero-photo reveal">
+        <img src="foto-joe.jpg" alt="Foto Joe Alif Andi memakai jaket merah dan kemeja hitam">
+      </figure>
+
+      <div class="hero-stats reveal">
+        <div><strong>03</strong><span>PROJECT<br>PILIHAN</span></div>
+        <div><strong>53</strong><span>WIRING PROTOTYPE<br>FIGMA TERVERIFIKASI</span></div>
+        <div><strong>24</strong><span>OBJEK LANGIT<br>DI ASTRO SPACE</span></div>
       </div>
     </section>
 
-    <section class="cards" aria-label="Isi project">
-      <article class="card">
-        <span class="card-icon html">HTML</span>
-        <h2>index.html</h2>
-        <p>Isi dan struktur halaman. Judul, teks, dan tombol yang kamu lihat berasal dari file ini.</p>
-      </article>
-      <article class="card">
-        <span class="card-icon css">CSS</span>
-        <h2>style.css</h2>
-        <p>Warna, jarak, dan tata letak halaman. Tanpa file ini webnya polos hitam putih.</p>
-      </article>
-      <article class="card">
-        <span class="card-icon js">JS</span>
-        <h2>script.js</h2>
-        <p>Perilaku halaman. Tombol di atas berubah tulisan karena file ini.</p>
-      </article>
+    <section class="section reveal" id="project">
+      <div class="section-head">
+        <h3>SELECTED PROJECTS</h3>
+        <a href="https://github.com/joealifandi" target="_blank" rel="noopener">LIHAT GITHUB <span aria-hidden="true">&rarr;</span></a>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <div class="project-art art-lana">
+            <p class="art-kicker">GOR BADMINTON</p>
+            <p class="art-title">LANA<br>BADMINTON</p>
+            <p class="art-sub">Reservasi lapangan dan kasir dalam satu aplikasi</p>
+          </div>
+          <div class="project-meta">
+            <span class="num">01</span>
+            <div>
+              <h4>LANA BADMINTON</h4>
+              <p>Aplikasi manajemen dan reservasi GOR, dibangun dengan Svelte, Express, dan SQLite.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-art art-mobi">
+            <p class="art-kicker">WEB SEMANTIK</p>
+            <p class="art-title dark">MobiStore</p>
+            <p class="art-sub dark">Toko smartphone dengan pencarian berbasis ontologi</p>
+          </div>
+          <div class="project-meta">
+            <span class="num">02</span>
+            <div>
+              <h4>MOBISTORE</h4>
+              <p>Website toko smartphone yang memahami maksud pencarian, bukan cuma kata kunci.</p>
+            </div>
+            <a class="arrow" href="https://joealifandi.github.io/ui-ux/mobistore-semantic/" target="_blank" rel="noopener" aria-label="Buka MobiStore">&rarr;</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-art art-astro">
+            <p class="art-kicker">AR UNITY</p>
+            <p class="art-title">ASTRO<br>SPACE</p>
+            <p class="art-sub">Menjelajahi tata surya lewat augmented reality</p>
+          </div>
+          <div class="project-meta">
+            <span class="num">03</span>
+            <div>
+              <h4>ASTRO SPACE</h4>
+              <p>Aplikasi AR kelompok dengan 24 objek langit dan 3 mode visualisasi.</p>
+            </div>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="steps">
-      <h2>Setelah ini ngapain</h2>
-      <ol>
-        <li>Upload tiga file ini ke GitHub.</li>
-        <li>Hubungkan repo GitHub ke Vercel atau Cloudflare Pages.</li>
-        <li>Tekan Deploy, lalu web ini punya link publik yang bisa dibuka siapa saja.</li>
-      </ol>
+    <section class="section grid-3">
+      <div class="reveal">
+        <h3 class="block-title">EDUCATION &amp; SKILLS</h3>
+        <p class="label">PENDIDIKAN</p>
+        <p class="edu"><strong>S1 Informatika</strong><br>Universitas Alma Ata, Yogyakarta</p>
+        <p class="edu">Fokus skripsi pada media pembelajaran berbasis game interaktif dengan metode MDLC.</p>
+        <p class="label">KEAHLIAN</p>
+        <ul class="chips">
+          <li>UI/UX DESIGN</li>
+          <li>FIGMA</li>
+          <li>HTML / CSS</li>
+          <li>JAVASCRIPT</li>
+          <li>SVELTE</li>
+          <li>FLUTTER</li>
+          <li>CANVA</li>
+          <li>PROTOTYPING</li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <h3 class="block-title">WORK PROCESS</h3>
+        <ol class="process">
+          <li><span>01</span><div><strong>DISCOVER</strong><p>Memahami kebutuhan, pengguna, dan tujuan project.</p></div></li>
+          <li><span>02</span><div><strong>IDEATE</strong><p>Menyusun ide dan konsep tampilan yang tepat.</p></div></li>
+          <li><span>03</span><div><strong>DESIGN</strong><p>Merancang visual dengan fokus ke pengalaman pengguna.</p></div></li>
+          <li><span>04</span><div><strong>DEVELOP</strong><p>Membangun web yang cepat dan nyaman di semua layar.</p></div></li>
+          <li><span>05</span><div><strong>DEPLOY</strong><p>Menguji, lalu menerbitkan sampai bisa dibuka siapa saja.</p></div></li>
+        </ol>
+      </div>
+
+      <aside class="quote reveal">
+        <p class="quote-mark" aria-hidden="true">&ldquo;</p>
+        <p>Desain yang baik bukan cuma soal bagaimana tampilannya, tapi soal bagaimana ia bekerja.</p>
+        <p class="sign">Joe Alif Andi</p>
+        <p class="quote-foot">MARI BUAT SESUATU<br>YANG HEBAT BERSAMA <span class="plus">+</span></p>
+      </aside>
+    </section>
+
+    <section class="contact reveal" id="kontak">
+      <div>
+        <h3>LET&rsquo;S WORK<br>TOGETHER <span class="plus">+</span></h3>
+        <p>Saya terbuka untuk project, kolaborasi, dan belajar hal baru bareng tim yang seru.</p>
+        <button id="salin-link" type="button">Salin link portofolio ini</button>
+        <p id="hasil-salin" aria-live="polite"></p>
+      </div>
+      <ul class="contact-list">
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          </span>
+          <a href="https://github.com/joealifandi" target="_blank" rel="noopener">github.com/joealifandi</a>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.73 1.69 4.88 4.88.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.18-1.63 4.73-4.88 4.88-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.73-1.7-4.88-4.88C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.96 3.9 2.42 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.22a4.02 4.02 0 1 1 0-8.04 4.02 4.02 0 0 1 0 8.04Zm6.45-11.85a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9Z"/></svg>
+          </span>
+          <a href="https://www.instagram.com/joealifs" target="_blank" rel="noopener">instagram.com/joealifs</a>
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          </span>
+          <span>Yogyakarta, Indonesia</span>
+        </li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    <p>Dibuat untuk latihan deploy. Belum online, masih localhost di VM kiciii.</p>
+    <p>&copy; <span id="tahun"></span> Joe Alif Andi. Dibuat dengan HTML, CSS, dan JavaScript, dideploy lewat GitHub Pages.</p>
   </footer>
 
   <script src="script.js"></script>
